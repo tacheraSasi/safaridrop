@@ -10,6 +10,7 @@ v0.9.5 (AGPL-3.0), flattened into this single mono-repo — no submodules.
 Logo, blog, marketplace and other upstream surfaces are stripped/rebranded to SafariDrop.
 
 - **Goals & requirements:** [docs/GOALS-AND-REQUIREMENTS.md](docs/GOALS-AND-REQUIREMENTS.md)
+- **Operator's usage guide (start here to run SafariDrop):** [docs/USAGE-GUIDE.md](docs/USAGE-GUIDE.md)
 - **Setup, branding, feature mapping, customer access:** [SAFARIDROP-SETUP.md](SAFARIDROP-SETUP.md)
 - **Upstream Fleetbase README:** [docs/fleetbase-upstream-README.md](docs/fleetbase-upstream-README.md)
 
