@@ -150,19 +150,20 @@ for i in $(seq 1 60); do
   sleep 3
 done
 
+echo "Granting sandbox DB privileges for the app user (needed by sandbox:migrate)..."
+docker compose exec -T database mysql -uroot -p"${DB_ROOT_PASSWORD}" \
+  -e "GRANT ALL PRIVILEGES ON *.* TO 'fleetbase'@'%'; FLUSH PRIVILEGES;"
+
 echo "Running migrations and seeding (idempotent)..."
 docker compose exec -T application bash -c "./deploy.sh"
 
-echo "Applying SafariDrop parcel flow + tracking branding (idempotent)..."
+echo "Applying SafariDrop parcel flow + tracking branding (idempotent; needs onboarding first)..."
 APP_ID=$(docker compose ps -q application)
 for f in setup-parcel-flow.php setup-tracking-branding.php; do
   docker cp "scripts/safaridrop/${f}" "${APP_ID}:/tmp/${f}"
-  docker compose exec -T application php "/tmp/${f}"
+  docker compose exec -T application php "/tmp/${f}" || \
+    echo "WARN: ${f} skipped (no company yet - complete console onboarding, then redeploy or run it manually)"
 done
-
-echo "Granting sandbox DB privileges for the app user..."
-docker compose exec -T database mysql -uroot -p"${DB_ROOT_PASSWORD}" \
-  -e "GRANT ALL PRIVILEGES ON *.* TO 'fleetbase'@'%'; FLUSH PRIVILEGES;" || true
 
 echo "Health check via the site port..."
 curl -fs "http://127.0.0.1:${PORT}/" >/dev/null && echo "OK: http://127.0.0.1:${PORT}/ responds"
