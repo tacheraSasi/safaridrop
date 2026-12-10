@@ -27,6 +27,11 @@ set -e
 : "${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in the Env tab (openssl rand -hex 20)}"
 : "${DB_PASSWORD:?Set DB_PASSWORD in the Env tab (openssl rand -hex 20)}"
 
+# Public scheme: https with a custom domain (auto SSL), http for the
+# certificate-less sslip.io hostname used in testing.
+SCHEME="${SAFARIDROP_SCHEME:-https}"
+if [ "$SCHEME" = "https" ]; then SOCK_PORT=443; SOCK_SECURE=true; else SOCK_PORT=80; SOCK_SECURE=false; fi
+
 if ! command -v docker >/dev/null 2>&1; then
   echo "ERROR: docker not found on this instance."
   echo "Install Docker + Compose v2 on the server first (Shell tab / docs/DEPLOY-EKILIE.md), then redeploy."
@@ -47,21 +52,21 @@ fi
 # baked production env must both point at the public domain, same-origin.
 cat > console/fleetbase.config.json <<JSON
 {
-    "API_HOST": "https://${SAFARIDROP_DOMAIN}",
+    "API_HOST": "${SCHEME}://${SAFARIDROP_DOMAIN}",
     "SOCKETCLUSTER_HOST": "${SAFARIDROP_DOMAIN}",
-    "SOCKETCLUSTER_PORT": "443",
-    "SOCKETCLUSTER_SECURE": "true"
+    "SOCKETCLUSTER_PORT": "${SOCK_PORT}",
+    "SOCKETCLUSTER_SECURE": "${SOCK_SECURE}"
 }
 JSON
 
 cat > console/environments/.env.production <<EOF
-API_HOST=https://${SAFARIDROP_DOMAIN}
+API_HOST=${SCHEME}://${SAFARIDROP_DOMAIN}
 API_NAMESPACE=int/v1
-API_SECURE=true
+API_SECURE=${SOCK_SECURE}
 SOCKETCLUSTER_PATH=/socketcluster/
 SOCKETCLUSTER_HOST=${SAFARIDROP_DOMAIN}
-SOCKETCLUSTER_SECURE=true
-SOCKETCLUSTER_PORT=443
+SOCKETCLUSTER_SECURE=${SOCK_SECURE}
+SOCKETCLUSTER_PORT=${SOCK_PORT}
 OSRM_HOST=https://router.project-osrm.org
 EOF
 
@@ -74,8 +79,8 @@ services:
     environment:
       APP_KEY: "${APP_KEY}"
       APP_NAME: "SafariDrop"
-      APP_URL: "https://${SAFARIDROP_DOMAIN}"
-      CONSOLE_HOST: "https://${SAFARIDROP_DOMAIN}"
+      APP_URL: "${SCHEME}://${SAFARIDROP_DOMAIN}"
+      CONSOLE_HOST: "${SCHEME}://${SAFARIDROP_DOMAIN}"
       ENVIRONMENT: "production"
       APP_DEBUG: "false"
       DATABASE_URL: "mysql://fleetbase:${DB_PASSWORD}@database/fleetbase"
@@ -83,36 +88,36 @@ services:
       FRONTEND_HOSTS: "${SAFARIDROP_DOMAIN}"
       MAIL_FROM_NAME: "SafariDrop"
       MAIL_FROM_ADDRESS: "${MAIL_FROM_ADDRESS:-hello@${SAFARIDROP_DOMAIN}}"
-      SOCKETCLUSTER_ORIGIN: "https://${SAFARIDROP_DOMAIN}"
+      SOCKETCLUSTER_ORIGIN: "${SCHEME}://${SAFARIDROP_DOMAIN}"
   queue:
     environment:
       APP_KEY: "${APP_KEY}"
       APP_NAME: "SafariDrop"
-      APP_URL: "https://${SAFARIDROP_DOMAIN}"
-      CONSOLE_HOST: "https://${SAFARIDROP_DOMAIN}"
+      APP_URL: "${SCHEME}://${SAFARIDROP_DOMAIN}"
+      CONSOLE_HOST: "${SCHEME}://${SAFARIDROP_DOMAIN}"
       ENVIRONMENT: "production"
       APP_DEBUG: "false"
       DATABASE_URL: "mysql://fleetbase:${DB_PASSWORD}@database/fleetbase"
       SESSION_DOMAIN: "${SAFARIDROP_DOMAIN}"
       MAIL_FROM_NAME: "SafariDrop"
       MAIL_FROM_ADDRESS: "${MAIL_FROM_ADDRESS:-hello@${SAFARIDROP_DOMAIN}}"
-      SOCKETCLUSTER_ORIGIN: "https://${SAFARIDROP_DOMAIN}"
+      SOCKETCLUSTER_ORIGIN: "${SCHEME}://${SAFARIDROP_DOMAIN}"
   scheduler:
     environment:
       APP_KEY: "${APP_KEY}"
       APP_NAME: "SafariDrop"
-      APP_URL: "https://${SAFARIDROP_DOMAIN}"
-      CONSOLE_HOST: "https://${SAFARIDROP_DOMAIN}"
+      APP_URL: "${SCHEME}://${SAFARIDROP_DOMAIN}"
+      CONSOLE_HOST: "${SCHEME}://${SAFARIDROP_DOMAIN}"
       ENVIRONMENT: "production"
       APP_DEBUG: "false"
       DATABASE_URL: "mysql://fleetbase:${DB_PASSWORD}@database/fleetbase"
       SESSION_DOMAIN: "${SAFARIDROP_DOMAIN}"
       MAIL_FROM_NAME: "SafariDrop"
       MAIL_FROM_ADDRESS: "${MAIL_FROM_ADDRESS:-hello@${SAFARIDROP_DOMAIN}}"
-      SOCKETCLUSTER_ORIGIN: "https://${SAFARIDROP_DOMAIN}"
+      SOCKETCLUSTER_ORIGIN: "${SCHEME}://${SAFARIDROP_DOMAIN}"
   socket:
     environment:
-      SOCKETCLUSTER_OPTIONS: '{"origins":"https://${SAFARIDROP_DOMAIN}:*"}'
+      SOCKETCLUSTER_OPTIONS: '{"origins":"${SCHEME}://${SAFARIDROP_DOMAIN}:*"}'
     ports: !override
       - "127.0.0.1:38000:8000"
   database:
@@ -162,4 +167,4 @@ docker compose exec -T database mysql -uroot -p"${DB_ROOT_PASSWORD}" \
 echo "Health check via the site port..."
 curl -fs "http://127.0.0.1:${PORT}/" >/dev/null && echo "OK: http://127.0.0.1:${PORT}/ responds"
 
-echo "Deploy complete: https://${SAFARIDROP_DOMAIN} (console), API and socket same-origin."
+echo "Deploy complete: ${SCHEME}://${SAFARIDROP_DOMAIN} (console), API and socket same-origin."
