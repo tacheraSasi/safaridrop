@@ -121,8 +121,10 @@ services:
     ports: !override
       - "127.0.0.1:38000:8000"
   database:
+    # 13306: Ekilie hosts run a system MariaDB on 127.0.0.1:3306 already;
+    # binding 3306 here breaks this container's network endpoint entirely.
     ports: !override
-      - "127.0.0.1:3306:3306"
+      - "127.0.0.1:13306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
       MYSQL_DATABASE: "fleetbase"
