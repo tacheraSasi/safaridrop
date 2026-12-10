@@ -128,6 +128,25 @@ services:
     volumes:
       - ./console/fleetbase.config.json:/usr/share/nginx/html/fleetbase.config.json
 
+  # SafariDrop production entrypoint (Ekilie Cloud): single published port
+  # (the site's assigned $PORT, loopback-bound) routing /int /v1 /public
+  # /oauth to the API, /socketcluster to the socket server, and everything
+  # else to the console — all on one domain behind Ekilie's TLS nginx.
+  # Profile-gated: local `docker compose up` ignores it. See
+  # docs/DEPLOY-EKILIE.md and scripts/ekilie/deploy.sh.
+  frontproxy:
+    image: nginx:alpine
+    profiles: ["ekilie"]
+    restart: unless-stopped
+    volumes:
+      - ./docker/frontproxy/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1:${PORT:-8080}:80"
+    depends_on:
+      - httpd
+      - console
+      - socket
+
   application:
     restart: unless-stopped
     image: fleetbase/fleetbase-api:latest

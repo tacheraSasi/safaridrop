@@ -11,6 +11,7 @@ Logo, blog, marketplace and other upstream surfaces are stripped/rebranded to Sa
 
 - **Goals & requirements:** [docs/GOALS-AND-REQUIREMENTS.md](docs/GOALS-AND-REQUIREMENTS.md)
 - **Operator's usage guide (start here to run SafariDrop):** [docs/USAGE-GUIDE.md](docs/USAGE-GUIDE.md)
+- **Ekilie Cloud deployment:** [docs/DEPLOY-EKILIE.md](docs/DEPLOY-EKILIE.md) · deploy script: `scripts/ekilie/deploy.sh`
 - **Setup, branding, feature mapping, customer access:** [SAFARIDROP-SETUP.md](SAFARIDROP-SETUP.md)
 - **Upstream Fleetbase README:** [docs/fleetbase-upstream-README.md](docs/fleetbase-upstream-README.md)
 
