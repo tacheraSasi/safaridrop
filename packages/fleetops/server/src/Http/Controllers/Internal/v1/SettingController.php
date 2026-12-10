@@ -1736,6 +1736,9 @@ class SettingController extends Controller
 
     protected function googleMapsApiKey(): string
     {
-        return config('services.google_maps.api_key', env('GOOGLE_MAPS_API_KEY', ''));
+        // SafariDrop: config() returns null (not the default) when the services
+        // key exists but GOOGLE_MAPS_API_KEY is unset, which violated the string
+        // return type and 500'd the whole map-settings endpoint. Coalesce to ''.
+        return (string) (config('services.google_maps.api_key') ?? env('GOOGLE_MAPS_API_KEY', '') ?? '');
     }
 }

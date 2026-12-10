@@ -78,6 +78,9 @@ services:
   application:
     environment:
       APP_KEY: "${APP_KEY}"
+      GOOGLE_MAPS_API_KEY: "${GOOGLE_MAPS_API_KEY:-not-configured}"
+      SOCKETCLUSTER_AUTH_ENABLED: "${SOCKETCLUSTER_AUTH_ENABLED:-true}"
+      SOCKETCLUSTER_AUTH_MODE: "${SOCKETCLUSTER_AUTH_MODE:-log}"
       APP_NAME: "SafariDrop"
       APP_URL: "${SCHEME}://${SAFARIDROP_DOMAIN}"
       CONSOLE_HOST: "${SCHEME}://${SAFARIDROP_DOMAIN}"
@@ -92,6 +95,9 @@ services:
   queue:
     environment:
       APP_KEY: "${APP_KEY}"
+      GOOGLE_MAPS_API_KEY: "${GOOGLE_MAPS_API_KEY:-not-configured}"
+      SOCKETCLUSTER_AUTH_ENABLED: "${SOCKETCLUSTER_AUTH_ENABLED:-true}"
+      SOCKETCLUSTER_AUTH_MODE: "${SOCKETCLUSTER_AUTH_MODE:-log}"
       APP_NAME: "SafariDrop"
       APP_URL: "${SCHEME}://${SAFARIDROP_DOMAIN}"
       CONSOLE_HOST: "${SCHEME}://${SAFARIDROP_DOMAIN}"
@@ -105,6 +111,9 @@ services:
   scheduler:
     environment:
       APP_KEY: "${APP_KEY}"
+      GOOGLE_MAPS_API_KEY: "${GOOGLE_MAPS_API_KEY:-not-configured}"
+      SOCKETCLUSTER_AUTH_ENABLED: "${SOCKETCLUSTER_AUTH_ENABLED:-true}"
+      SOCKETCLUSTER_AUTH_MODE: "${SOCKETCLUSTER_AUTH_MODE:-log}"
       APP_NAME: "SafariDrop"
       APP_URL: "${SCHEME}://${SAFARIDROP_DOMAIN}"
       CONSOLE_HOST: "${SCHEME}://${SAFARIDROP_DOMAIN}"
@@ -118,6 +127,8 @@ services:
   socket:
     environment:
       SOCKETCLUSTER_OPTIONS: '{"origins":"${SCHEME}://${SAFARIDROP_DOMAIN}:*"}'
+      SOCKETCLUSTER_AUTH_ENABLED: "${SOCKETCLUSTER_AUTH_ENABLED:-true}"
+      SOCKETCLUSTER_AUTH_MODE: "${SOCKETCLUSTER_AUTH_MODE:-log}"
     ports: !override
       - "127.0.0.1:38000:8000"
   database:
