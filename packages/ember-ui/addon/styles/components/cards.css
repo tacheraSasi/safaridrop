@@ -1,0 +1,69 @@
+.place-card {
+    @apply self-stretch mx-2;
+}
+
+.place-card div {
+    @apply text-sm uppercase;
+}
+
+.place-card .place-location > div {
+    @apply mr-1;
+}
+
+.place-card .place-meta {
+    @apply flex w-full;
+}
+
+.place-card .place-meta .place-meta-key {
+    @apply mr-1;
+}
+
+body[data-theme='dark'] .place-card div {
+    @apply text-gray-200 uppercase;
+}
+
+body[data-theme='dark'] .place-card .place-name {
+    @apply text-gray-100;
+}
+
+.order-schedule-card {
+    @apply rounded border border-gray-200;
+}
+
+.order-schedule-card .card-title {
+    @apply px-5 py-2 flex items-center justify-between rounded-t;
+}
+
+.order-schedule-card .card-content {
+    @apply px-5 py-2.5 rounded-b;
+}
+
+body[data-theme='dark'] .order-schedule-card {
+    @apply rounded text-gray-100 border-gray-700;
+}
+
+body[data-theme='dark'] .order-schedule-card .card-title {
+    @apply px-5 py-2 bg-gray-900 shadow-sm;
+}
+
+body[data-theme='dark'] .order-schedule-card .card-content {
+    @apply bg-gray-900;
+}
+
+/*
+ * Resource card, dark: an opaque surface with a clear outer edge, quiet inner hairlines
+ * and a footer one tier up, so the card reads the same over the page and over a panel.
+ */
+body[data-theme='dark'] .resource-card {
+    border-color: #374151;
+    background-color: #1f2937;
+}
+
+body[data-theme='dark'] .resource-card .resource-card-header {
+    border-color: #2d3748;
+}
+
+body[data-theme='dark'] .resource-card .resource-card-footer {
+    border-color: #2d3748;
+    background-color: #273244;
+}

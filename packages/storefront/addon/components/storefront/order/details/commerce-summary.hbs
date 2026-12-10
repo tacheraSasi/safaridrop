@@ -1,0 +1,12 @@
+<ContentPanel
+    @title={{t "storefront.order.sections.order"}}
+    @prefixTitleRight={{if @resource.payload.cod_amount (t "storefront.order.sections.cash") (n-a (titleize @resource.meta.gateway))}}
+    @prefixTitleRightClass={{if @resource.payload.cod_amount "text-green-400" "text-blue-400"}}
+    @open={{not @folded}}
+    @isLoading={{@isLoading}}
+    @actionButtons={{@actionButtons}}
+    @wrapperClass="bordered-top"
+    ...attributes
+>
+    <Storefront::Order::LineItems @order={{@resource}} />
+</ContentPanel>

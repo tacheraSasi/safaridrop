@@ -1,0 +1,18 @@
+<Table::Cell class={{@column.cellClassNames}} {{did-insert this.setupComponent}} ...attributes>
+    {{#if (has-block)}}
+        {{yield}}
+    {{else}}
+        {{#if (is-object @column.cellComponent)}}
+            {{! An ExtensionComponent: a cell an extension registered from its own engine. }}
+            {{#let (lazy-engine-component @column.cellComponent) as |cellComponent|}}
+                {{#if cellComponent}}
+                    {{component cellComponent column=@column row=@row value=@value}}
+                {{/if}}
+            {{/let}}
+        {{else if @column.cellComponent}}
+            {{component @column.cellComponent column=@column row=@row value=@value}}
+        {{else}}
+            <Table::Cell::Base @column={{@column}} @row={{@row}} @value={{@value}} />
+        {{/if}}
+    {{/if}}
+</Table::Cell>

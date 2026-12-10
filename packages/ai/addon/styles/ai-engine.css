@@ -1,0 +1,1990 @@
+/* stylelint-disable no-descending-specificity */
+
+.fleetbase-ai-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    border: 0;
+    background: rgb(15 23 42 / 16%);
+    animation: fleetbase-ai-backdrop-fade-in 160ms ease-out both;
+}
+
+.fleetbase-ai-header-tray-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.fleetbase-ai-header-tray-button-trigger {
+    border: 0;
+    appearance: none;
+    background: transparent;
+    padding: 0;
+}
+
+.fleetbase-ai-header-tray-button-icon {
+    justify-content: center;
+}
+
+.fleetbase-ai-overlay {
+    position: fixed;
+    z-index: 10001;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 78px 12px 30px;
+}
+
+.fleetbase-ai-shell {
+    position: relative;
+    display: flex;
+    width: min(640px, calc(100vw - 24px));
+    max-height: calc(100vh - 108px);
+    min-height: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.fleetbase-ai-response-stack {
+    display: flex;
+    width: 100%;
+    max-height: calc(100vh - 214px);
+    min-height: 0;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0;
+    scrollbar-width: thin;
+    box-shadow:
+        inset 0 14px 12px -18px rgb(15 23 42 / 42%),
+        inset 0 -14px 12px -18px rgb(15 23 42 / 42%);
+}
+
+.fleetbase-ai-scroll-latest-wrapper {
+    position: absolute;
+    left: 50%;
+    bottom: 58px;
+    z-index: 3;
+    width: 28px;
+    height: 28px;
+    box-shadow: none;
+    transform: translateX(-50%);
+}
+
+.fleetbase-ai-scroll-latest {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(148 163 184 / 24%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 58%);
+    color: #2563eb;
+    box-shadow: 0 8px 20px rgb(15 23 42 / 12%);
+    backdrop-filter: blur(5px) saturate(135%);
+}
+
+.fleetbase-ai-scroll-latest:hover {
+    border-color: rgb(37 99 235 / 26%);
+    background: rgb(239 246 255 / 76%);
+    color: #1d4ed8;
+}
+
+body[data-theme='dark'] .fleetbase-ai-scroll-latest {
+    border-color: rgb(148 163 184 / 20%);
+    background: rgb(15 23 42 / 58%);
+    color: #93c5fd;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 18%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-scroll-latest:hover {
+    border-color: rgb(96 165 250 / 24%);
+    background: rgb(30 41 59 / 72%);
+    color: #bfdbfe;
+}
+
+.fleetbase-ai-admin-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.fleetbase-ai-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fleetbase-ai-admin-card {
+    overflow: hidden;
+    border: 1px solid rgb(148 163 184 / 22%);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 70%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-admin-card {
+    border-color: rgb(148 163 184 / 18%);
+    background: rgb(15 23 42 / 42%);
+}
+
+.fleetbase-ai-admin-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgb(148 163 184 / 18%);
+    padding: 0.65rem 0.75rem;
+    color: #0f172a;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+body[data-theme='dark'] .fleetbase-ai-admin-card-header {
+    border-bottom-color: rgb(148 163 184 / 14%);
+    color: #f8fafc;
+}
+
+.fleetbase-ai-admin-card-header small {
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+body[data-theme='dark'] .fleetbase-ai-admin-card-header small {
+    color: #94a3b8;
+}
+
+.fleetbase-ai-admin-empty {
+    padding: 0.85rem;
+    color: #64748b;
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+.fleetbase-ai-admin-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.65rem;
+    padding: 0.75rem;
+}
+
+.fleetbase-ai-admin-detail-grid label {
+    display: block;
+    color: #64748b;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.fleetbase-ai-admin-detail-grid span {
+    color: #0f172a;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+body[data-theme='dark'] .fleetbase-ai-admin-detail-grid span {
+    color: #f8fafc;
+}
+
+.fleetbase-ai-spotlight {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 42%);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 78%);
+    box-shadow: 0 20px 64px rgb(15 23 42 / 28%);
+    color: #111827;
+    backdrop-filter: blur(5px) saturate(160%);
+    animation: fleetbase-ai-pop-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fleetbase-ai-spotlight.is-dragging {
+    border-color: rgb(37 99 235 / 60%);
+    background: rgb(239 246 255 / 82%);
+    box-shadow: 0 20px 64px rgb(37 99 235 / 24%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-spotlight {
+    border-color: rgb(148 163 184 / 22%);
+    background: rgb(17 24 39 / 78%);
+    color: #f8fafc;
+}
+
+body[data-theme='dark'] .fleetbase-ai-spotlight.is-dragging {
+    border-color: rgb(96 165 250 / 54%);
+    background: rgb(15 23 42 / 86%);
+}
+
+.fleetbase-ai-response-region {
+    border: 1px solid rgb(255 255 255 / 42%);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 48%);
+    padding: 8px 10px;
+    box-shadow: 0 10px 34px rgb(15 23 42 / 12%);
+    animation: fleetbase-ai-response-pop-in 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    backdrop-filter: blur(5px) saturate(150%);
+}
+
+.fleetbase-ai-user-message {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    animation: fleetbase-ai-response-pop-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fleetbase-ai-user-message-body {
+    max-width: 78%;
+    border: 1px solid rgb(147 197 253 / 58%);
+    border-radius: 8px;
+    background: rgb(37 99 235 / 65%);
+    padding: 5px 8px;
+    color: #f8fafc;
+    font-size: 13px;
+    line-height: 1.35;
+    box-shadow: 0 8px 22px rgb(15 23 42 / 18%);
+}
+
+.fleetbase-ai-message-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+body[data-theme='dark'] .fleetbase-ai-user-message-body {
+    border-color: rgb(147 197 253 / 50%);
+    background: rgb(37 99 235 / 65%);
+    color: #f8fafc;
+    box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
+}
+
+.fleetbase-ai-answer {
+    animation: fleetbase-ai-response-pop-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    color: #111827;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+body[data-theme='dark'] .fleetbase-ai-response-region {
+    border-color: rgb(148 163 184 / 22%);
+    background: rgb(15 23 42 / 52%);
+    box-shadow: 0 10px 34px rgb(0 0 0 / 24%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-answer {
+    color: #e5e7eb;
+}
+
+.fleetbase-ai-answer-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.fleetbase-ai-answer-body {
+    margin: 0;
+    padding-block: 0.25rem;
+}
+
+.fleetbase-ai-answer-body p {
+    margin: 0 0 0.5rem;
+}
+
+.fleetbase-ai-answer-body strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.fleetbase-ai-answer-body em {
+    font-style: italic;
+}
+
+.fleetbase-ai-answer-body a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.fleetbase-ai-answer-body a:hover {
+    text-decoration: underline;
+}
+
+.fleetbase-ai-answer-body code {
+    border: 1px solid rgb(148 163 184 / 24%);
+    border-radius: 4px;
+    background: rgb(15 23 42 / 6%);
+    padding: 1px 4px;
+    color: #0f172a;
+    font-size: 12px;
+}
+
+.fleetbase-ai-answer-body ul,
+.fleetbase-ai-answer-body ol {
+    margin: 0 0 0.5rem;
+    padding-left: 1.1rem;
+}
+
+.fleetbase-ai-answer-body li {
+    margin: 0.1rem 0;
+}
+
+.fleetbase-ai-table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0.25rem 0 0.5rem;
+    border: 1px solid rgb(148 163 184 / 22%);
+    border-radius: 7px;
+}
+
+body[data-theme='dark'] .fleetbase-ai-table-wrapper {
+    border-color: rgb(148 163 184 / 22%);
+}
+
+.fleetbase-ai-answer-body p:last-child,
+.fleetbase-ai-answer-body ul:last-child,
+.fleetbase-ai-answer-body ol:last-child,
+.fleetbase-ai-answer-body .fleetbase-ai-table-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+.fleetbase-ai-answer-body table {
+    width: 100%;
+    min-width: 420px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.fleetbase-ai-answer-body th,
+.fleetbase-ai-answer-body td {
+    border-bottom: 1px solid rgb(148 163 184 / 18%);
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.fleetbase-ai-answer-body th {
+    background: rgb(148 163 184 / 12%);
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fleetbase-ai-answer-body tr:last-child td {
+    border-bottom: 0;
+}
+
+.fleetbase-ai-table-align-center {
+    text-align: center;
+}
+
+.fleetbase-ai-table-align-right {
+    text-align: right;
+}
+
+body[data-theme='dark'] .fleetbase-ai-answer-body strong {
+    color: #f8fafc;
+}
+
+body[data-theme='dark'] .fleetbase-ai-answer-body a {
+    color: #93c5fd;
+}
+
+body[data-theme='dark'] .fleetbase-ai-answer-body code {
+    border-color: rgb(148 163 184 / 24%);
+    background: rgb(255 255 255 / 8%);
+    color: #e5e7eb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-answer-body th {
+    background: rgb(148 163 184 / 12%);
+    color: #cbd5e1;
+}
+
+body[data-theme='dark'] .fleetbase-ai-answer-body th,
+body[data-theme='dark'] .fleetbase-ai-answer-body td {
+    border-bottom-color: rgb(148 163 184 / 18%);
+}
+
+.fleetbase-ai-thinking {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #111827;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+body[data-theme='dark'] .fleetbase-ai-thinking {
+    color: #e5e7eb;
+}
+
+.fleetbase-ai-action-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fleetbase-ai-action-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fleetbase-ai-action-title {
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.fleetbase-ai-action-message {
+    margin-top: 2px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.fleetbase-ai-action-status {
+    flex-shrink: 0;
+    border: 1px solid rgb(37 99 235 / 24%);
+    border-radius: 999px;
+    background: rgb(37 99 235 / 10%);
+    padding: 2px 7px;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.fleetbase-ai-action-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.fleetbase-ai-action-field {
+    min-width: 0;
+    border: 1px solid rgb(148 163 184 / 18%);
+    border-radius: 6px;
+    background: rgb(255 255 255 / 28%);
+    padding: 6px 7px;
+}
+
+.fleetbase-ai-action-field span {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+.fleetbase-ai-action-field strong {
+    display: block;
+    overflow: hidden;
+    color: #0f172a;
+    font-size: 13px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fleetbase-ai-action-list {
+    border-radius: 6px;
+    background: rgb(245 158 11 / 10%);
+    padding: 7px 9px;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.fleetbase-ai-action-list-title {
+    margin-bottom: 3px;
+    font-weight: 700;
+}
+
+.fleetbase-ai-action-list ul {
+    margin: 0;
+    padding-left: 1rem;
+}
+
+.fleetbase-ai-action-muted-list {
+    background: rgb(148 163 184 / 10%);
+    color: #475569;
+}
+
+.fleetbase-ai-action-result,
+.fleetbase-ai-action-error {
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.fleetbase-ai-action-result {
+    background: rgb(34 197 94 / 12%);
+    color: #166534;
+}
+
+.fleetbase-ai-action-error {
+    background: rgb(239 68 68 / 12%);
+    color: #991b1b;
+}
+
+.fleetbase-ai-action-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body[data-theme='dark'] .fleetbase-ai-action-title,
+body[data-theme='dark'] .fleetbase-ai-action-field strong {
+    color: #f8fafc;
+}
+
+body[data-theme='dark'] .fleetbase-ai-action-message,
+body[data-theme='dark'] .fleetbase-ai-action-field span,
+body[data-theme='dark'] .fleetbase-ai-action-muted-list {
+    color: #cbd5e1;
+}
+
+body[data-theme='dark'] .fleetbase-ai-action-status {
+    border-color: rgb(96 165 250 / 26%);
+    background: rgb(96 165 250 / 12%);
+    color: #bfdbfe;
+}
+
+body[data-theme='dark'] .fleetbase-ai-action-field {
+    border-color: rgb(148 163 184 / 20%);
+    background: rgb(15 23 42 / 28%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-action-list {
+    background: rgb(245 158 11 / 13%);
+    color: #fcd34d;
+}
+
+body[data-theme='dark'] .fleetbase-ai-action-result {
+    background: rgb(34 197 94 / 14%);
+    color: #bbf7d0;
+}
+
+body[data-theme='dark'] .fleetbase-ai-action-error {
+    background: rgb(239 68 68 / 15%);
+    color: #fecaca;
+}
+
+.fleetbase-ai-thinking-orbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.fleetbase-ai-thinking-orbs span {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    box-shadow: 0 0 10px rgb(96 165 250 / 55%);
+    animation: fleetbase-ai-thinking-spark 860ms ease-in-out infinite;
+}
+
+.fleetbase-ai-thinking-orbs span:nth-child(2) {
+    animation-delay: 110ms;
+}
+
+.fleetbase-ai-thinking-orbs span:nth-child(3) {
+    animation-delay: 220ms;
+}
+
+.fleetbase-ai-muted {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.fleetbase-ai-dropzone {
+    z-index: 4;
+    width: 100%;
+    flex: 0 0 auto;
+    margin-top: 10px;
+}
+
+.fleetbase-ai-drop-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-bottom: 1px solid rgb(37 99 235 / 18%);
+    padding: 8px;
+    color: #2563eb;
+    font-size: 13px;
+}
+
+body[data-theme='dark'] .fleetbase-ai-drop-indicator {
+    border-bottom-color: rgb(96 165 250 / 18%);
+    color: #93c5fd;
+}
+
+.fleetbase-ai-attachment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 7px 8px 0;
+}
+
+.fleetbase-ai-attachment-chip {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgb(148 163 184 / 28%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 52%);
+    padding: 3px 7px;
+    color: #334155;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.fleetbase-ai-attachment-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fleetbase-ai-attachment-chip small {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.fleetbase-ai-attachment-chip button {
+    display: inline-flex;
+    width: 14px;
+    height: 14px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.fleetbase-ai-attachment-chip button:hover {
+    background: rgb(100 116 139 / 18%);
+}
+
+.fleetbase-ai-attachment-chip.is-uploading {
+    opacity: 0.78;
+}
+
+body[data-theme='dark'] .fleetbase-ai-attachment-chip {
+    border-color: rgb(148 163 184 / 22%);
+    background: rgb(15 23 42 / 46%);
+    color: #e5e7eb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-attachment-chip small {
+    color: #94a3b8;
+}
+
+.fleetbase-ai-prompt-row {
+    display: flex;
+    gap: 6px;
+    align-items: start;
+    padding: 7px 8px;
+}
+
+.fleetbase-ai-input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 30px;
+    max-height: 128px;
+    resize: none;
+    border: 0;
+    background: transparent;
+    color: #111827;
+    font-size: 13px;
+    line-height: 1.4;
+    outline: 0;
+    box-shadow: none;
+    overflow-y: hidden;
+    white-space: pre-wrap;
+}
+
+.fleetbase-ai-input::placeholder {
+    color: #64748b;
+}
+
+.fleetbase-ai-input:focus,
+.fleetbase-ai-input:focus-visible,
+.fleetbase-ai-input input,
+.fleetbase-ai-input input:focus,
+.fleetbase-ai-input input:focus-visible,
+.fleetbase-ai-input textarea,
+.fleetbase-ai-input textarea:focus,
+.fleetbase-ai-input textarea:focus-visible {
+    border: 0;
+    background: transparent;
+    outline: 0;
+    box-shadow: none;
+}
+
+body[data-theme='dark'] .fleetbase-ai-input {
+    color: #f8fafc;
+}
+
+body[data-theme='dark'] .fleetbase-ai-input::placeholder {
+    color: #94a3b8;
+}
+
+.fleetbase-ai-icon-button {
+    display: inline-flex;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    color: #475569;
+}
+
+.fleetbase-ai-button-wrapper {
+    width: 30px;
+    height: 30px;
+    box-shadow: none;
+}
+
+.fleetbase-ai-attachment-upload-label {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.fleetbase-ai-icon-button:hover {
+    background: rgb(148 163 184 / 16%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-icon-button {
+    color: #cbd5e1;
+}
+
+.fleetbase-ai-submit {
+    color: #2563eb;
+}
+
+.fleetbase-ai-panel-title {
+    margin-bottom: 6px;
+    color: #111827;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body[data-theme='dark'] .fleetbase-ai-panel-title {
+    color: #f8fafc;
+}
+
+.fleetbase-ai-history-overlay {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-height: min(340px, calc(100vh - 210px));
+    margin-bottom: 10px;
+    pointer-events: auto;
+}
+
+.fleetbase-ai-history {
+    display: flex;
+    max-height: min(340px, calc(100vh - 210px));
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.fleetbase-ai-history-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 7px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.fleetbase-ai-history-copy {
+    display: block;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.fleetbase-ai-history-item:hover {
+    background: rgb(148 163 184 / 14%);
+}
+
+.fleetbase-ai-history-item:focus-visible {
+    outline: 1px solid rgb(96 165 250 / 72%);
+    outline-offset: 1px;
+}
+
+.fleetbase-ai-history-prompt {
+    display: block;
+    width: 100%;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-theme='dark'] .fleetbase-ai-history-prompt {
+    color: #e5e7eb;
+}
+
+.fleetbase-ai-history-meta {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.fleetbase-ai-history-delete-wrapper {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    box-shadow: none;
+}
+
+.fleetbase-ai-history-delete {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 5px;
+    color: #94a3b8;
+}
+
+.fleetbase-ai-history-delete:hover {
+    background: rgb(239 68 68 / 12%);
+    color: #dc2626;
+}
+
+body[data-theme='dark'] .fleetbase-ai-history-delete {
+    color: #94a3b8;
+}
+
+body[data-theme='dark'] .fleetbase-ai-history-delete:hover {
+    background: rgb(239 68 68 / 16%);
+    color: #fecaca;
+}
+
+.ember-attacher,
+.ember-attacher-tooltip {
+    z-index: 10010;
+}
+
+body[data-theme='dark'] .fleetbase-ai-history-meta,
+body[data-theme='dark'] .fleetbase-ai-muted,
+body[data-theme='dark'] .fleetbase-ai-answer-header {
+    color: #94a3b8;
+}
+
+@keyframes fleetbase-ai-backdrop-fade-in {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fleetbase-ai-pop-in {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.975);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(0) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fleetbase-ai-response-pop-in {
+    0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.985);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fleetbase-ai-thinking-spark {
+    0%,
+    100% {
+        opacity: 0.42;
+        transform: translateY(1px) scale(0.82);
+    }
+
+    45% {
+        opacity: 1;
+        transform: translateY(-1px) scale(1.18);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fleetbase-ai-backdrop,
+    .fleetbase-ai-spotlight,
+    .fleetbase-ai-response-region,
+    .fleetbase-ai-answer,
+    .fleetbase-ai-thinking-orbs span {
+        animation: none;
+    }
+}
+
+.fleetbase-ai-feedback {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.fleetbase-ai-feedback-button {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    padding: 3px 6px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.fleetbase-ai-feedback-button:hover,
+.fleetbase-ai-feedback-button:focus-visible {
+    border-color: rgb(148 163 184 / 30%);
+    color: #475569;
+}
+
+.fleetbase-ai-feedback-button.is-selected {
+    border-color: rgb(37 99 235 / 30%);
+    background: rgb(37 99 235 / 10%);
+    color: #1d4ed8;
+}
+
+body[data-theme='dark'] .fleetbase-ai-feedback-button:hover,
+body[data-theme='dark'] .fleetbase-ai-feedback-button:focus-visible {
+    color: #e2e8f0;
+}
+
+body[data-theme='dark'] .fleetbase-ai-feedback-button.is-selected {
+    color: #93c5fd;
+}
+
+.fleetbase-ai-ui-action[data-status='dismissed'],
+.fleetbase-ai-ui-action[data-status='confirmed'] {
+    opacity: 0.75;
+}
+
+.fleetbase-ai-admin-help {
+    margin: 0 0 10px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+body[data-theme='dark'] .fleetbase-ai-admin-help {
+    color: #cbd5e1;
+}
+
+/* ------------------------------------------------------------------
+ * AI admin: full-bleed pages, shared toolbar
+ * ------------------------------------------------------------------ */
+
+.fleetbase-ai-admin-fullbleed {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+.fleetbase-ai-logs,
+.fleetbase-ai-usage {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    /* Bounded height when a console without full-bleed support still boxes the page. */
+    height: calc(100vh - 8rem);
+    min-height: 560px;
+    background: #fff;
+    color: #111827;
+}
+
+.fleetbase-ai-admin-fullbleed .fleetbase-ai-logs,
+.fleetbase-ai-admin-fullbleed .fleetbase-ai-usage {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs,
+body[data-theme='dark'] .fleetbase-ai-usage {
+    background: #111827;
+    color: #f3f4f6;
+}
+
+.fleetbase-ai-admin-toolbar {
+    flex: 0 0 auto;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-admin-toolbar {
+    border-bottom-color: #374151;
+    background: #1f2937;
+}
+
+.fleetbase-ai-admin-toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+}
+
+.fleetbase-ai-admin-toolbar-secondary {
+    border-top: 1px dashed #e5e7eb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-admin-toolbar-secondary {
+    border-top-color: #374151;
+}
+
+.fleetbase-ai-admin-toolbar-search {
+    position: relative;
+    flex: 1 1 220px;
+    max-width: 340px;
+}
+
+/* Outranks Fleetbase's input.form-input.form-input-sm padding so text clears the icon. */
+.fleetbase-ai-admin-toolbar-search input.form-input.form-input-sm {
+    padding-left: 1.875rem;
+}
+
+.fleetbase-ai-admin-toolbar-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.625rem;
+    z-index: 1;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.fleetbase-ai-admin-toolbar-select,
+.fleetbase-ai-admin-toolbar-model {
+    width: 150px;
+    min-width: 0;
+}
+
+.fleetbase-ai-admin-toolbar-model {
+    width: 180px;
+}
+
+/* The DatePicker renders its own input; make it fill the field instead of leaving a gap. */
+.fleetbase-ai-admin-toolbar-date {
+    width: 200px;
+}
+
+.fleetbase-ai-admin-toolbar-date > *,
+.fleetbase-ai-admin-toolbar-date input {
+    width: 100%;
+}
+
+.fleetbase-ai-admin-toolbar-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fleetbase-ai-admin-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+/* ------------------------------------------------------------------
+ * AI admin: conversation logs
+ * ------------------------------------------------------------------ */
+
+.fleetbase-ai-logs-split {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    min-height: 0;
+}
+
+.fleetbase-ai-logs-list {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    border-right: 1px solid #e5e7eb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-list {
+    border-right-color: #374151;
+}
+
+.fleetbase-ai-logs-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fleetbase-ai-logs-rows:focus {
+    outline: none;
+}
+
+.fleetbase-ai-logs-rows:focus-visible {
+    box-shadow: inset 0 0 0 2px rgb(59 130 246 / 45%);
+}
+
+.fleetbase-ai-logs-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px 10px 13px;
+    border-bottom: 1px solid #f3f4f6;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+}
+
+.fleetbase-ai-logs-row:hover {
+    background: #f9fafb;
+}
+
+.fleetbase-ai-logs-row.is-selected {
+    border-left-color: #3b82f6;
+    background: #eff6ff;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-row {
+    border-bottom-color: #1f2937;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-row:hover {
+    background: #1f2937;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-row.is-selected {
+    background: rgb(59 130 246 / 14%);
+}
+
+.fleetbase-ai-logs-row-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.fleetbase-ai-logs-row-dot {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d1d5db;
+}
+
+.fleetbase-ai-logs-row-dot.is-active {
+    background: #22c55e;
+}
+
+.fleetbase-ai-logs-row-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fleetbase-ai-logs-row-time {
+    flex: 0 0 auto;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.fleetbase-ai-logs-row-meta {
+    padding-left: 15px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.fleetbase-ai-logs-row-owner {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fleetbase-ai-logs-row-signals {
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
+.fleetbase-ai-logs-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.fleetbase-ai-logs-signal.is-danger {
+    color: #dc2626;
+}
+
+.fleetbase-ai-logs-signal.is-warning {
+    color: #d97706;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-row-time,
+body[data-theme='dark'] .fleetbase-ai-logs-row-meta {
+    color: #9ca3af;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-signal.is-danger {
+    color: #f87171;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-signal.is-warning {
+    color: #fbbf24;
+}
+
+.fleetbase-ai-logs-list-footer {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+}
+
+.fleetbase-ai-logs-empty {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 32px 16px;
+    color: #6b7280;
+    font-size: 13px;
+    text-align: center;
+}
+
+.fleetbase-ai-logs-empty strong {
+    color: #374151;
+    font-size: 14px;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-empty {
+    color: #9ca3af;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-empty strong {
+    color: #e5e7eb;
+}
+
+.fleetbase-ai-logs-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.fleetbase-ai-logs-pane-header {
+    flex: 0 0 auto;
+    padding: 12px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-pane-header {
+    border-bottom-color: #374151;
+}
+
+.fleetbase-ai-logs-pane-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.fleetbase-ai-logs-pane-title {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fleetbase-ai-logs-pane-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.fleetbase-ai-logs-pane-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-pane-meta {
+    color: #9ca3af;
+}
+
+.fleetbase-ai-logs-back {
+    display: none;
+    padding: 4px 6px;
+    color: #6b7280;
+}
+
+.fleetbase-ai-logs-transcript {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 28px;
+    min-height: 0;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.fleetbase-ai-logs-turn {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 920px;
+}
+
+.fleetbase-ai-logs-turn + .fleetbase-ai-logs-turn {
+    padding-top: 28px;
+    border-top: 1px solid #f3f4f6;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-turn + .fleetbase-ai-logs-turn {
+    border-top-color: #1f2937;
+}
+
+.fleetbase-ai-logs-turn-question {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.fleetbase-ai-logs-turn-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.fleetbase-ai-logs-turn-label > span:first-child {
+    color: #374151;
+    font-weight: 600;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-turn-label {
+    color: #9ca3af;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-turn-label > span:first-child {
+    color: #e5e7eb;
+}
+
+.fleetbase-ai-logs-prompt {
+    max-width: 85%;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    box-shadow: none;
+}
+
+.fleetbase-ai-logs-answer {
+    color: #111827;
+    font-size: 14px;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.fleetbase-ai-logs-answer.is-empty,
+.fleetbase-ai-logs-muted {
+    color: #9ca3af;
+    font-style: italic;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-answer {
+    color: #e5e7eb;
+}
+
+.fleetbase-ai-logs-chip {
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: #f3f4f6;
+    color: #4b5563;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-chip {
+    background: #1f2937;
+    color: #d1d5db;
+}
+
+.fleetbase-ai-logs-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.fleetbase-ai-logs-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 12px;
+}
+
+.fleetbase-ai-logs-flag.is-success {
+    background: rgb(34 197 94 / 12%);
+    color: #15803d;
+}
+
+.fleetbase-ai-logs-flag.is-danger {
+    background: rgb(239 68 68 / 12%);
+    color: #b91c1c;
+}
+
+.fleetbase-ai-logs-flag.is-warning {
+    background: rgb(245 158 11 / 14%);
+    color: #b45309;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-flag {
+    background: #1f2937;
+    color: #d1d5db;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-flag.is-success {
+    background: rgb(34 197 94 / 16%);
+    color: #86efac;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-flag.is-danger {
+    background: rgb(239 68 68 / 16%);
+    color: #fca5a5;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-flag.is-warning {
+    background: rgb(245 158 11 / 16%);
+    color: #fcd34d;
+}
+
+.fleetbase-ai-logs-callout {
+    margin: 0;
+    padding: 8px 12px;
+    border-left: 3px solid #d1d5db;
+    border-radius: 4px;
+    background: #f9fafb;
+    font-size: 13px;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.fleetbase-ai-logs-callout.is-danger {
+    border-left-color: #ef4444;
+    background: rgb(239 68 68 / 7%);
+}
+
+.fleetbase-ai-logs-callout.is-warning {
+    border-left-color: #f59e0b;
+    background: rgb(245 158 11 / 8%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-callout {
+    border-left-color: #4b5563;
+    background: #1f2937;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-callout.is-danger {
+    border-left-color: #f87171;
+    background: rgb(239 68 68 / 12%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-callout.is-warning {
+    border-left-color: #fbbf24;
+    background: rgb(245 158 11 / 12%);
+}
+
+.fleetbase-ai-logs-steps-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fleetbase-ai-logs-steps-toggle:hover {
+    color: #111827;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-steps-toggle {
+    color: #9ca3af;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-steps-toggle:hover {
+    color: #f3f4f6;
+}
+
+.fleetbase-ai-logs-steps-loading {
+    padding: 8px 0;
+}
+
+.fleetbase-ai-logs-step-list {
+    margin: 8px 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    list-style: none;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-step-list {
+    border-color: #374151;
+}
+
+.fleetbase-ai-logs-step + .fleetbase-ai-logs-step {
+    border-top: 1px solid #e5e7eb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-step + .fleetbase-ai-logs-step {
+    border-top-color: #374151;
+}
+
+.fleetbase-ai-logs-step-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 12px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.fleetbase-ai-logs-step-summary:hover,
+.fleetbase-ai-logs-step.is-open .fleetbase-ai-logs-step-summary {
+    background: #f9fafb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-step-summary:hover,
+body[data-theme='dark'] .fleetbase-ai-logs-step.is-open .fleetbase-ai-logs-step-summary {
+    background: #1f2937;
+}
+
+.fleetbase-ai-logs-step-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.fleetbase-ai-logs-step-detail {
+    padding: 4px 12px 12px;
+}
+
+.fleetbase-ai-logs-step-detail h5 {
+    margin: 8px 0 4px;
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.fleetbase-ai-logs-json {
+    max-height: 360px;
+    margin: 0;
+    padding: 10px;
+    overflow: auto;
+    border-radius: 6px;
+    background: #f3f4f6;
+    color: #1f2937;
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.fleetbase-ai-logs-json.is-error {
+    background: rgb(239 68 68 / 8%);
+    color: #991b1b;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-json {
+    background: #0b1220;
+    color: #e5e7eb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-logs-json.is-error {
+    background: rgb(239 68 68 / 12%);
+    color: #fca5a5;
+}
+
+@media (width <= 1023px) {
+    .fleetbase-ai-logs-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fleetbase-ai-logs-list {
+        border-right: 0;
+    }
+
+    .fleetbase-ai-logs.has-selection .fleetbase-ai-logs-list,
+    .fleetbase-ai-logs:not(.has-selection) .fleetbase-ai-logs-pane {
+        display: none;
+    }
+
+    .fleetbase-ai-logs-back {
+        display: inline-flex;
+    }
+
+    .fleetbase-ai-logs-pane-actions .btn-wrapper:first-child {
+        display: none;
+    }
+}
+
+/* ------------------------------------------------------------------
+ * AI admin: usage analytics
+ * ------------------------------------------------------------------ */
+
+.fleetbase-ai-usage-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    padding: 16px;
+    overflow-y: auto;
+    transition: opacity 150ms ease;
+}
+
+.fleetbase-ai-usage-content.is-loading {
+    opacity: 0.6;
+}
+
+.fleetbase-ai-usage-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+.fleetbase-ai-usage-kpi,
+.fleetbase-ai-usage-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-kpi,
+body[data-theme='dark'] .fleetbase-ai-usage-card {
+    border-color: #374151;
+    background: #1f2937;
+}
+
+.fleetbase-ai-usage-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+}
+
+.fleetbase-ai-usage-kpi-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.fleetbase-ai-usage-kpi-value {
+    color: #111827;
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.fleetbase-ai-usage-kpi-sub {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.fleetbase-ai-usage-kpi.is-danger .fleetbase-ai-usage-kpi-value {
+    color: #dc2626;
+}
+
+.fleetbase-ai-usage-kpi.is-warning .fleetbase-ai-usage-kpi-value {
+    color: #d97706;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-kpi-label {
+    color: #9ca3af;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-kpi-value {
+    color: #f9fafb;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-kpi.is-danger .fleetbase-ai-usage-kpi-value {
+    color: #f87171;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-kpi.is-warning .fleetbase-ai-usage-kpi-value {
+    color: #fbbf24;
+}
+
+.fleetbase-ai-usage-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.fleetbase-ai-usage-card-header h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-card-header {
+    border-bottom-color: #374151;
+}
+
+.fleetbase-ai-usage-card-footer {
+    padding: 8px 14px;
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.fleetbase-ai-usage-chart {
+    position: relative;
+    height: 18rem;
+    padding: 12px 14px;
+}
+
+.fleetbase-ai-usage-chart-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    height: 100%;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.fleetbase-ai-usage-breakdowns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+@media (width >= 1280px) {
+    .fleetbase-ai-usage-breakdowns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.fleetbase-ai-usage-tabs {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 6px;
+    background: #f3f4f6;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-tabs {
+    background: #111827;
+}
+
+.fleetbase-ai-usage-tab {
+    padding: 3px 10px;
+    border-radius: 4px;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.fleetbase-ai-usage-tab.is-active {
+    background: #fff;
+    color: #111827;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-tab {
+    color: #9ca3af;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-tab.is-active {
+    background: #374151;
+    color: #f9fafb;
+}
+
+.fleetbase-ai-usage-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.fleetbase-ai-usage-table th {
+    padding: 8px 14px;
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.fleetbase-ai-usage-table td {
+    padding: 8px 14px;
+    border-top: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.fleetbase-ai-usage-table .is-numeric {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.fleetbase-ai-usage-table tr.is-clickable {
+    cursor: pointer;
+}
+
+.fleetbase-ai-usage-table tr.is-clickable:hover td {
+    background: #f9fafb;
+}
+
+.fleetbase-ai-usage-table small {
+    display: block;
+    max-width: 260px;
+    overflow: hidden;
+    color: #9ca3af;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-table th {
+    color: #9ca3af;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-table td {
+    border-top-color: #374151;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-table tr.is-clickable:hover td {
+    background: #111827;
+}
+
+.fleetbase-ai-usage-row-label {
+    font-weight: 500;
+}
+
+.fleetbase-ai-usage-share-heading {
+    width: 34%;
+}
+
+.fleetbase-ai-usage-share {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fleetbase-ai-usage-share-bar {
+    flex: 1 1 auto;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #f3f4f6;
+}
+
+.fleetbase-ai-usage-share-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: #3b82f6;
+}
+
+body[data-theme='dark'] .fleetbase-ai-usage-share-bar {
+    background: #111827;
+}
+
+.fleetbase-ai-usage-share-value {
+    flex: 0 0 44px;
+    color: #6b7280;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}

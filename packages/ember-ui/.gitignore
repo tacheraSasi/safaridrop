@@ -1,0 +1,37 @@
+# compiled output
+/dist/
+/declarations/
+
+# dependencies
+/node_modules/
+
+# misc
+/.env*
+/.pnp*
+/.eslintcache
+/coverage/
+/npm-debug.log*
+/testem.log
+/yarn-error.log
+
+# ember-try
+/.node_modules.ember-try/
+/npm-shrinkwrap.json.ember-try
+/package.json.ember-try
+/package-lock.json.ember-try
+/yarn.lock.ember-try
+
+# broccoli-debug
+/DEBUG/
+
+# Generated coverage output. `/coverage/` above covers the normal case; these two guard the
+# reports istanbul writes for workspace-linked siblings, whose relative paths resolve out of
+# the coverage folder and into the package root (see config/coverage.js).
+/ember-core/
+/*/addon/**/*.js.html
+
+# Written by scripts/stamp-coverage-run.js; proves the coverage artifacts belong to the last run
+.coverage-run-stamp.json
+
+# Static playground build output (GitHub Pages artifact)
+/playground-dist/

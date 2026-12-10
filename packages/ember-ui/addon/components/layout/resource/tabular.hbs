@@ -1,0 +1,81 @@
+{{#unless @withoutHeader}}
+    <Layout::Section::Header
+        @title={{@title}}
+        @searchQuery={{@searchQuery}}
+        @onSearch={{@onSearch}}
+        @searchDisabled={{@searchDisabled}}
+        @actionsWrapperClass="space-x-1"
+        @actionsRenderDestination={{@actionsRenderDestination}}
+        class={{@headerClass}}
+    >
+        {{! Extra controls a view needs in its header, before the standard ones. }}
+        {{yield to="header"}}
+        {{#if @onSubmitBulkSearch}}
+            <BulkSearchDropdown @value={{@bulkSearchValue}} @onClear={{@onClearBulkSearch}} @onSubmit={{@onSubmitBulkSearch}} @placeholder={{@bulkSearchPlaceholder}} />
+        {{/if}}
+        {{#if @onReload}}
+            <Button @icon="refresh" @onClick={{@onReload}} @helpText={{t "common.refresh"}} class={{@refreshButtonClass}} />
+        {{/if}}
+        <FiltersPicker
+            @columns={{this.columns}}
+            @onApply={{fn this.filters.apply @controller}}
+            @onClear={{fn this.filters.reset @controller}}
+            @onFilterClear={{this.filters.clear}}
+            @onChange={{this.filters.set}}
+            @buttonWrapperClass={{@filterPickerButtonClass}}
+            @gridCols={{@filterPickerGridCols}}
+            @width={{@filterPickerWidth}}
+            @iconOnly={{true}}
+        />
+        {{#unless @hideColumnsPicker}}
+            <VisibleColumnPicker @columns={{this.columns}} @onChange={{this.setColumns}} @iconOnly={{true}} class={{@columnPickerButtonClass}} />
+        {{/unless}}
+        {{#if (safe-has this.table "selectedRows")}}
+            <Layout::Resource::BulkActions @actions={{this.bulkActions}} @iconOnly={{@bulkActionIconOnly}} @buttonWrapperClass={{@bulkActionButtonClass}} />
+        {{/if}}
+        <Layout::Resource::ActionButtons @buttons={{this.actionButtons}} @renderInPlace={{true}} />
+        {{#if @onPressNew}}
+            <Button @icon="plus" @iconPrefix="fas" @type="primary" @text={{t "common.new"}} class={{@newButtonClass}} @onClick={{@onPressNew}} />
+        {{/if}}
+        {{#if @onPressImport}}
+            <Button @icon="upload" @type="magic" @text={{t "common.import"}} @wrapperClass="hidden md:flex" class={{@importButtonClass}} @onClick={{@onPressImport}} />
+        {{/if}}
+        {{#if @onPressExport}}
+            <Button @icon="long-arrow-up" @iconClass="rotate-icon-45" @wrapperClass="hidden md:flex" @text={{t "common.export"}} class={{@exportButtonClass}} @onClick={{@onPressExport}} />
+        {{/if}}
+    </Layout::Section::Header>
+{{/unless}}
+
+<Layout::Section::Body>
+    {{#if (has-block)}}
+        {{yield @data}}
+    {{else}}
+        <Table
+            @rows={{@data}}
+            @columns={{this.columns}}
+            {{! These three default to true but must remain switchable off: `or` would treat
+                an explicit `false` exactly like an omitted argument. }}
+            @selectable={{if (is-empty @selectable) true @selectable}}
+            @canSelectAll={{if (is-empty @canSelectAll) true @canSelectAll}}
+            @onSetup={{this.setupTable}}
+            @pagination={{if (is-empty @pagination) true @pagination}}
+            @paginationMeta={{@data.meta}}
+            @page={{@page}}
+            @onPageChange={{@onPageChange}}
+            @wrapperClass={{@tableWrapperClass}}
+            @tfootVerticalOffset={{@tfootVerticalOffset}}
+            @tfootVerticalOffsetElements={{@tfootVerticalOffsetElements}}
+            @onSort={{this.handleSort}}
+            @onRowClick={{@onRowClick}}
+            @checkboxSticky={{this.checkboxSticky}}
+            @emptyStateComponent={{@emptyStateComponent}}
+            @emptyStateTitle={{@emptyStateTitle}}
+            @emptyStateDescription={{@emptyStateDescription}}
+            @emptyStateIcon={{@emptyStateIcon}}
+            @emptyStateIconPrefix={{@emptyStateIconPrefix}}
+            @emptyStateAction={{@emptyStateAction}}
+            @searchQuery={{@searchQuery}}
+            @isFiltered={{@isFiltered}}
+        />
+    {{/if}}
+</Layout::Section::Body>

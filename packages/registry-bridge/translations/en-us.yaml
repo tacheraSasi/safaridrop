@@ -1,0 +1,411 @@
+registry-bridge:
+  extension-name: Registry Bridge
+  common:
+    retry: Retry
+    close: Close
+  installer:
+    starting: Getting started…
+    queued-next: Waiting to start…
+    queued-behind: "Waiting for {count, plural, one {# other installation} other {# other installations}} to finish…"
+    completed: All done.
+    failed: Something went wrong.
+    failed-at: "Failed while: {step}"
+    rolled-back: All changes were rolled back; the instance is as it was before.
+    rebuild-required: The console was rebuilt during the job; rebuild it again to drop the extension from the console.
+    retry: Retry
+    reloading: "Done. Reloading the console in {seconds}s…"
+    installed: "{extensionName} is now installed."
+    uninstalled: "{extensionName} is now uninstalled."
+    updated: "{extensionName} is now updated."
+    steps:
+      resolve: Resolving the release…
+      download: Downloading and verifying the release…
+      snapshot: Saving a restore point…
+      server-install: Installing the server package…
+      server-uninstall: Removing the server package…
+      engine-install: Installing the console engine…
+      engine-uninstall: Removing the console engine…
+      console-build: Rebuilding the console (this can take a while)…
+      cache-clear: Clearing caches…
+      record: Finishing up…
+      rollback: Rolling back changes…
+    phases:
+      prepare: Getting things ready
+      download: Downloading
+      install: Installing
+      update: Updating
+      remove: Removing
+      finish: Finishing up
+    status:
+      prepare: Checking everything is in place…
+      download: "Downloading {name}…"
+      install: "Installing {name}…"
+      update: "Updating {name}…"
+      remove: "Removing {name}…"
+      finish: Almost done, finishing up…
+      build: Rebuilding the console. This step can take a while…
+      rollback: Something went wrong. Putting everything back the way it was…
+    details:
+      show: Show details
+      seconds: "{seconds} s"
+    failure:
+      install: "The installation didn't finish. Nothing was changed, so you can safely try again."
+      update: "The update didn't finish. Nothing was changed, so you can safely try again."
+      uninstall: "The uninstall didn't finish. Nothing was changed, so you can safely try again."
+      generic: "This didn't finish. Try again in a moment."
+      rollback-incomplete: "We couldn't finish, and not every change could be undone. Ask your administrator to look at the details."
+      next: If it keeps failing, share the details with your administrator or Fleetbase support.
+  explore:
+    title: Explore extensions
+    category-title: "{categoryName}"
+    loading: Loading extensions
+    this-registry: The extensions registry
+    filters:
+      category: Category
+      pricing: Pricing
+      hosting: Hosting
+      hide-installed: Hide installed
+      sort: Sort
+      active: Active filters
+      remove: "Remove {filter} filter"
+    sort:
+      popular: Most installed
+      newest: Newest
+      updated: Recently updated
+      name: Name
+    pricing:
+      free: Free
+      paid: Paid
+    hosting:
+      self_hosted: Self-hosted
+      cloud: Fleetbase Cloud
+      both: Cloud and self-hosted
+    empty:
+      title: No extensions are published to this registry yet
+      body: "This console is connected to {host}. Extensions appear here once a publisher submits one and the registry team approves it."
+      check-config: Check registry config
+    no-results:
+      title: "No extensions match “{query}”"
+      filtered-title: No extensions match these filters
+      body: Try a broader term, clear a filter, or browse by category. Search covers names, subtitles, tags and publishers.
+      clear: Clear search and filters
+    error:
+      title: The registry did not respond
+      body: "{host} could not be reached or refused the request. Try again in a moment; if it keeps failing, an admin can check Admin → Registry config."
+    registration:
+      body: This instance is not registered with the registry service yet, so extensions can be browsed but not installed or bought.
+      action: Register this instance
+      ask-admin: Ask an admin to register it in Admin → Registry config.
+      auto-body: This Fleetbase registers itself with the extension registry and has not managed to yet. Extensions can be browsed; installing starts once it has registered.
+      auto-action: Open Registry config
+    owner:
+      pending: "Free extensions are ready to install. To buy extensions, confirm this Fleetbase with the registry: it emailed a confirmation link to the first admin."
+      none: "Free extensions are ready to install. To buy extensions, the registry needs a confirmed account for this Fleetbase."
+      action: Open Registry config
+  maintenance:
+    title: "Extensions are paused while the registry is upgraded."
+  card:
+    free: Free
+    purchased: Purchased
+    on-sale: On sale
+    installed: Installed
+    installed-version: "Installed v{version}"
+    update: "Update v{version}"
+    update-to: "Update to v{version}"
+    ready-to-install: Ready to install
+    self-hosted-only: Self-hosted only
+    cloud-only: Cloud only
+    verified: Verified publisher
+    view-details: View details
+    install: Install
+    unavailable: Not available here
+    not-on-cloud: "Not on Cloud yet"
+  purchase:
+    title: "Purchase {name}"
+    your-organization: your registry organization
+    finalizing:
+      title: Finalizing purchase…
+      body: "Confirming payment with Stripe and recording the licence for {organization}. Do not close this tab."
+    success:
+      badge: Paid
+      title: "{name} is yours"
+      body: "The licence belongs to {organization}, which this instance is registered to, and is listed under Purchased."
+      receipt: Stripe receipt
+      install-now: Install now
+      later: Later
+      paid: "Paid {amount}, tax included."
+    failed:
+      badge: Not completed
+      title: Payment did not go through
+      body: "Stripe reported the checkout session as {status}. No charge was made and nothing was licensed."
+      unknown-status: not completed
+      try-again: Try again
+    processing:
+      title: Payment is still being confirmed
+      body: Stripe has not confirmed the payment yet. The licence appears under Purchased as soon as it does; you can close this window.
+    cancelled:
+      badge: Cancelled
+      title: Checkout cancelled
+      body: You left the Stripe checkout before paying. Nothing was charged and nothing was licensed.
+  installed:
+    auto-update:
+      label: "Auto-update policy"
+      none: "Off"
+      patch: "Patch releases"
+      minor: "Minor releases"
+      help: "Patch installs x.y.Z releases, minor installs x.Y.z releases (0.x stays on its minor). Updates are queued hourly with a snapshot and rollback, and only to releases compatible with this console."
+      saved: "Auto-update for {name} set to {policy}."
+      last-failed: "Last automatic update to v{version} failed; it is not retried until a newer release appears."
+    status:
+      up-to-date: Up to date
+      update-available: Update available
+      core: Core service
+  purchased:
+    status:
+      installed: "Installed v{version}"
+  admin:
+    config:
+      service:
+        title: Registry Service
+        url: Service URL
+        url-help: Base URL of the Fleetbase Registry Service. Explore, installs, updates and purchases all go through it.
+      registration:
+        title: Instance registration
+        help: Instances are registered with a one-time code (valid for 15 minutes) from an owner or admin of your registry organization.
+        registered: Registered
+        instance: Instance
+        organization: Organization
+        token: Instance token
+        registered-at: Registered
+        register: Register this instance
+        url-first: Enter the service URL first.
+        register-again: "Register again"
+        register-again-help: "Paste a new code from your registry organization. This instance keeps its id, installs and licence seats on the service; only its token is replaced."
+        cancel: "Cancel"
+        auto-help: "This Fleetbase registers itself with the registry: no code needed. It sends its name, URL, versions and a random key; nothing about its users. A code is only for attaching it to a registry organization you already have."
+        auto-register: Register now
+        auto-paused: It stopped registering itself because an admin unregistered it.
+        auto-error: "Last attempt: {error}"
+        owner: Owner
+        owner-confirmed: Confirmed
+        owner-pending: Confirmation link sent, not used yet
+        owner-none: Not confirmed
+        owner-help: "The registry emails a link that confirms who owns this Fleetbase and creates their registry account. Until it is used, free extensions install and paid ones cannot be bought. Sending it gives the registry that person's name and email address."
+        owner-first-admin: "It goes to the first admin ({email}) unless you enter another address."
+        owner-no-admin: "No admin has an email address it can go to: enter one."
+        owner-email: Another email address (optional)
+        send-link: Send confirmation link
+        send-link-again: Send again
+        link-sent-toast: The registry is emailing the confirmation link.
+      result:
+        connected: Connected to the registry
+        failed: Unable to connect to the registry
+        host: Host
+        status: HTTP status
+        latency: Latency
+        extensions: Published extensions
+        token-accepted: "Accepted ({name}, {organization})"
+        token-rejected: Rejected
+        ok-toast: "Connected to {host} in {ms} ms."
+      test: Test Connection
+      save: Save Changes
+      saved: Registry configuration saved.
+      this-instance: this instance
+      registered-toast: "Registered with {host} as {name}."
+      reregistered-toast: "Re-registered {name} ({id}) with {host}: same instance, new token. Its installs and licence seats are kept."
+      unregistered-toast: This instance is no longer registered with the registry service.
+      unregister:
+        title: Unregister this instance?
+        body: "This instance forgets its registry token and can no longer install, update or buy extensions. Installed extensions keep working. To revoke the token itself, remove the instance from your registry organization. Registering this console again later keeps the same instance on the service."
+        accept: Unregister
+  compatibility:
+    details: Technical details
+    requires: "Needs console {console} and core API {api}"
+    current: "This instance runs console {console} and core API {api}"
+    verdicts:
+      ready: Ready to install
+      needs_update: Needs a Fleetbase update first
+      unavailable: "Not available here"
+      not_on_cloud: "Not on Fleetbase Cloud yet"
+    reasons:
+      ok: "Works with the version of Fleetbase you're running."
+      core_too_old: This extension needs a newer version of Fleetbase. Ask your administrator to update Fleetbase, then install it.
+      console_too_old: This extension needs a newer version of the Fleetbase console. Ask your administrator to update Fleetbase, then install it.
+      core_too_new: "This extension hasn't been updated for your version of Fleetbase yet."
+      console_too_new: "This extension hasn't been updated for your version of the Fleetbase console yet."
+      hosting-cloud: This extension is only available on Fleetbase Cloud.
+      hosting-self-hosted: This extension is only available on self-hosted Fleetbase.
+      no_release: "There's no version of this extension to install yet."
+      not_registered: Connect this Fleetbase to the extension registry to install extensions.
+      needs_console_build: "This extension needs the console to be rebuilt, which this Fleetbase can't do on its own. Ask whoever runs your Fleetbase."
+      not_on_cloud: "This extension hasn't been added to Fleetbase Cloud yet."
+      not_shipped: "This extension isn't included in this Fleetbase installation. Ask whoever runs your Fleetbase to add it."
+      default-ready: Works with your Fleetbase.
+      default-needs_update: Fleetbase needs an update before this extension can be installed.
+      default-unavailable: "This extension can't be installed on this Fleetbase."
+  store:
+    verified: Verified publisher
+    view:
+      label: View
+      cards: Cards
+      list: List
+    button:
+      get: Get
+      get-free: Get · Free
+      buy: Buy · {price}
+      downloading: Downloading… {percent}%
+      installing: Installing… {percent}%
+      finishing: Finishing up…
+      open: Open
+      update: Update
+      blocked: "Can't install yet"
+      unavailable: Not available
+      not_on_cloud: "Not on Cloud yet"
+      registration: Not connected
+      unauthorized: Ask an admin
+      hint:
+        blocked: This needs a newer Fleetbase. Ask whoever runs your Fleetbase to update it.
+        unavailable: "This extension isn't available here."
+        not_on_cloud: "This extension hasn't been added to Fleetbase Cloud yet."
+        registration: Connect this Fleetbase to the extensions registry first.
+        unauthorized: "Your role can't install extensions. Ask an admin."
+    verdict:
+      details: Show details
+      installed: "Installed"
+      installed-reason: "Installed and working with your Fleetbase."
+      inline:
+        ready: Works with your Fleetbase
+        needs_update: Needs a Fleetbase update
+        unavailable: "Not available here"
+        not_on_cloud: "Not on Fleetbase Cloud yet"
+      short:
+        ready: Works with yours
+        needs_update: Needs an update
+        unavailable: Not available
+        not_on_cloud: "Not on Cloud yet"
+    nav:
+      label: Extensions
+      discover: Discover
+      installed: Installed
+      purchased: Purchased
+      updates: Updates
+      search: Search extensions
+    discover:
+      featured: Featured
+      learn-more: Learn more
+      categories: Categories
+      see-all: See all
+      shelves:
+        popular: Popular
+        updated: New and updated
+        free: Free essentials
+        for-app: For {app}
+        for-app-subtitle: Plugs into an app you use
+    results:
+      for: Results for “{query}”
+      all: All extensions
+      count: "{count, plural, =0 {No extensions} one {1 extension} other {# extensions}}"
+      none-in-category: Nothing in this category matches
+    filters:
+      compatible: Works with my Fleetbase
+      compatible-long: Only what works with my Fleetbase
+      sort: Sort
+    rail:
+      all: All extensions
+      show: Show
+      price: Price
+      any: Any
+    breadcrumb: Breadcrumb
+    updates:
+      title: Updates
+      none: Everything is up to date.
+      from-to: "{from} → {to}"
+      whats-new: "What's new:"
+      auto: Update automatically
+      rest-current: Everything else is up to date.
+    error: Something went wrong loading your extensions.
+    retry: Try again
+    page:
+      not-found: "This extension couldn't be loaded."
+      adds-to: Adds to {app}
+      remove: Remove
+      find-it: "Find it in {path}"
+      screenshots: Screenshots
+      screenshot-of: Screenshot of {name}
+      sections: Sections
+      tabs:
+        overview: Overview
+        whats-new: "What's new"
+        support: Support
+      highlights: "What you'll get"
+      setup: After you install
+      version: Version {version}
+      no-notes: No release notes for this version.
+      links:
+        website: Website
+        support: Get support
+        privacy: Privacy policy
+        terms: Terms
+        source: Source code
+      no-links: The publisher hasn't added any links.
+      more: More in {category}
+      help: Help and links
+      facts:
+        version: Version
+        updated: Updated
+        languages: Languages
+        adds-to: Adds to
+        category: Category
+    failure:
+      title: "{name} couldn't be installed"
+      update-title: "{name} couldn't be updated"
+      retry: Try again
+      dismiss: Dismiss
+    done:
+      installed: "{name} is ready to use."
+      updated: "{name} is up to date."
+      failed: "{name} couldn't be installed. Nothing on your Fleetbase changed."
+      removed: "{name} was removed."
+      removed-paid: "{name} was removed. Your purchase stays; reinstall it from Purchased any time."
+      remove-failed: "{name} couldn't be removed. It is still installed and working."
+    pill:
+      installing: Installing {name} · {percent}%
+      updating: Updating {name} · {percent}%
+      removing: Removing {name} · {percent}%
+    library:
+      installed-title: Installed
+      installed-empty: Nothing installed yet. Extensions you install show up here.
+      browse: Browse extensions
+      browse-paid: Browse paid extensions
+      purchased-title: Purchased
+      purchased-by: Bought by {organization}
+      purchased-sub: What your organization bought
+      purchased-note: Removing an extension never cancels what you paid for. Reinstall it here at no charge.
+      purchased-empty: Nothing bought yet.
+      updates-ready: "{count, plural, one {1 update ready.} other {# updates ready.}}"
+      update-for: "{name} {version} is out."
+      review-updates: Review updates
+      removing: Removing…
+      receipt: Receipt
+      plan:
+        free: Free
+        bought: Bought
+        renews: Renews {date}
+        refunded: Refunded
+        revoked: Revoked
+      status:
+        installed: Installed
+        not-installed: Not installed
+        update: Update ready
+        current: Up to date
+      remove:
+        label: Remove {name}
+        title: Remove {name}?
+        keep: Keep it
+        confirm: Remove
+        failed: "{name} couldn't be removed"
+        failed-body: Nothing changed. It is still installed and working.
+        effect:
+          default: "{name} stops working on your Fleetbase. Your data stays, and you can install it again any time."
+          in-app: "{name} leaves {app}. Your orders, drivers and history stay, and you can install it again any time."
+          paid: "{name} stops working here, but your purchase stays. Reinstall it from Purchased at no charge."

@@ -1,0 +1,15 @@
+<ContentPanel
+    @title={{t "order.fields.activity"}}
+    @open={{true}}
+    @actionButtons={{this.actionButtons}}
+    @isLoading={{or @isLoadingActivity this.loadActivity.isRunning @isLoading}}
+    @wrapperClass="bordered-top"
+>
+    <div {{did-update this.onStatusChanged @resource.status}}>
+        {{#if (eq this.layout "timeline")}}
+            <Order::ActivityTimeline @resource={{@resource}} @activity={{this.parentOrderActivity}} />
+        {{else}}
+            <Order::ActivityList @resource={{@resource}} @activity={{this.parentOrderActivity}} />
+        {{/if}}
+    </div>
+</ContentPanel>

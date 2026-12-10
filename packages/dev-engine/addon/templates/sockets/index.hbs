@@ -1,0 +1,13 @@
+<Layout::Resource::Tabular
+    @registry="developers:socket:table"
+    @title={{t "developers.sockets.index.title"}}
+    @onReload={{this.reload}}
+    @data={{this.channels}}
+    @columns={{this.columns}}
+    @selectable={{false}}
+    @canSelectAll={{false}}
+    @pagination={{false}}
+    @setupTable={{fn (mut this.table)}}
+    @actionButtons={{this.actionButtons}}
+    @controller={{this}}
+/>
