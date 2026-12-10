@@ -5,7 +5,9 @@ MySQL + Redis + queue/scheduler) on a single Ekilie site, behind one domain
 with automatic HTTPS.
 
 Companion: `USAGE-GUIDE.md` (daily operations), `SAFARIDROP-SETUP.md`
-(architecture/branding), `scripts/ekilie/deploy.sh` (the deploy script).
+(architecture/branding), `scripts/ekilie/deploy.sh` (the deploy script),
+`STAGING-DEPLOYMENT-RECORD.md` (what actually happened on staging + the
+production redo checklist — read it before the real deployment).
 
 ## 1. The architecture in one picture
 
@@ -83,8 +85,11 @@ after the first deploy** or sessions break / the database rejects logins.
 | `APP_KEY` | ✅ | `base64:` + output of `openssl rand -base64 32` |
 | `DB_ROOT_PASSWORD` | ✅ | `openssl rand -hex 20` |
 | `DB_PASSWORD` | ✅ | `openssl rand -hex 20` (different from root) |
+| `SAFARIDROP_SCHEME` | optional | `https` (default) or `http` (sslip.io testing only — Ekilie actually auto-issues certs for sslip too; match whatever TLS the domain really serves, see STAGING-DEPLOYMENT-RECORD §3.5) |
+| `GOOGLE_MAPS_API_KEY` | optional | Defaults to `not-configured` in the deploy script — must be *set* (any value) or the map-settings endpoint 500s (upstream null bug, §3.8 of the staging record) |
+| `SOCKETCLUSTER_AUTH_ENABLED` / `SOCKETCLUSTER_AUTH_MODE` | optional | Defaults `true` / `log` in the deploy script; flip mode to `enforce` after verifying realtime |
 | `MAIL_FROM_ADDRESS` | optional | Defaults to `hello@<domain>`; set a real address once mail exists |
-| `MAIL_*`, `GOOGLE_MAPS_API_KEY`, `TWILIO_*` | optional later | Passed through examples in `docker-compose.override.yml.example`; mail/SMS is inert until configured |
+| `MAIL_*`, `TWILIO_*` | optional later | Passed through examples in `docker-compose.override.yml.example`; mail/SMS is inert until configured |
 
 Platform-injected (never set these): `PORT` (your site's assigned port — the
 front proxy publishes exactly this), `SITE_NAME`, `HOME`.
@@ -161,6 +166,11 @@ first production deploy changes** and before any rollback across migrations.
 | "Port already in use" | A previous stack is still bound. Shell: `docker compose ps`, `pm2 list`; down the old project from the same directory, then redeploy |
 | MySQL rejects the app user after a redeploy | `DB_PASSWORD`/`DATABASE_URL` changed. Restore the original value from the Env tab (it must match the password the data directory was initialized with) |
 | Tracking page coarse stage says "scheduled" for delivered parcels | Known prebuilt-image limitation; the fixed `TrackingView` from this repo activates on a custom API image build (developer task, see SAFARIDROP-SETUP.md) |
+| Database container has no network / app can't resolve `database` | Host port 3306 taken by system MariaDB breaks the endpoint — bind MySQL loopback to **13306** (deploy script default since 2026-12-10); verify with `getent hosts database` in the app container |
+| White "starting" screen, zero API calls in server logs | Baked `http://` config + prod runtime-config disabled (`disableRuntimeConfig`) + HTTPS redirect = mixed content. Rebuild with matching scheme; bump console version (cache key); front proxy sends `no-cache` on `/`. Full analysis: STAGING-DEPLOYMENT-RECORD §3.5–3.7 |
+| `settings/map` returns 500 | `googleMapsApiKey()` null TypeError when `GOOGLE_MAPS_API_KEY` unset — set any placeholder value (deploy script defaults it); code fix in repo |
+| `POST /int/v1/socket/token` 404 | By design while socket auth is disabled. Enable `SOCKETCLUSTER_AUTH_ENABLED=true` (start in `log` mode, then flip to `enforce`) |
+| Deploy blocked: "already in progress" | A stale `pending` deployment record (e.g. after a timeout) blocks new ones — cancel it from the Deployments tab, then redeploy |
 
 ## 9. Security checklist
 
