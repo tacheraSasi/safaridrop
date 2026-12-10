@@ -40,9 +40,16 @@ Logo files: to be supplied later (Admin → Branding upload).
 - [ ] Staff access to all bookings (roles/permissions to finalize)
 
 ### C. Pricing engine
-- [ ] Charges calculated from **route × weight × parcel type**
-- [ ] Rules configurable from the admin dashboard — **never hardcoded**
-- [ ] Price table (TZS per route/weight) supplied by the business — **not yet provided**
+- [x] Charges calculated from **route × weight** (corridor base fee + per-kg × weight,
+      1 kg minimum; configured via `scripts/safaridrop/setup-parcel-flow.php`)
+- [ ] Parcel-**type** price differentiation (types are collected on the booking;
+      the placeholder formula currently prices by weight only — add type
+      multipliers when the real tariff is supplied)
+- [x] Rules configurable from the admin dashboard — **never hardcoded**
+      (ServiceRates are DB rows, algorithm + base fee editable in Admin)
+- [ ] **PLACEHOLDER PRICES** are seeded (base TZS 2,000–3,000, per-kg TZS 1,200–1,800
+      by route) solely so quotes compute end-to-end. The business price table
+      (TZS per route/weight) is **not yet provided** — replace before customer use
 
 ### D. Booking management
 - [ ] View all incoming bookings; approve or reject; edit details
@@ -51,13 +58,21 @@ Logo files: to be supplied later (Admin → Branding upload).
 
 ### E. Parcel management & tracking
 Unique tracking number per parcel (built-in, with QR/barcode). Status lifecycle —
-**exactly these statuses**:
-`Pending review → Confirmed → Received at drop-off → Ready for dispatch →
-In transit → Arrived at destination → Delivered`, plus `Cancelled`.
-- [ ] Custom Order Config / activity flow configured with the statuses above
-      (approve/reject = moving along the flow)
-- [ ] Customers track parcels by reference number (public page exists:
-      `/~/track-order?order=<number>`; branded public site still to build)
+industry-standard scan-event flow configured 2026-12-10 (supersedes the original
+wording; same business meaning, standard carrier events):
+`booked` Booking received → `received` Received at drop-off (accept) →
+`sorted` Ready for dispatch → `dispatched` Dispatched →
+`in_transit` In transit → `arrived` Arrived at destination →
+`out_for_delivery` Out for delivery → `delivered` Delivered;
+exceptions: `cancelled` (incl. reject from `booked`), `delivery_failed`, `returned`.
+- [x] Custom Order Config "Parcel Delivery" configured with the flow above
+      (strict transitions; approve = `booked→received`, reject = `booked→cancelled`)
+- [x] Customers track parcels by reference number (public page:
+      `/~/track-order?order=<number>`, SafariDrop-branded accent/contacts,
+      powered-by off). Note: the coarse customer "stage" mapping in the prebuilt
+      API image only recognises legacy codes — patched in
+      `packages/fleetops/server/src/Support/TrackingPage/TrackingView.php`,
+      effective once a custom API image is built (see SAFARIDROP-SETUP.md)
 
 ### F. Dispatch management
 - [ ] Group parcels by destination; organize dispatches
@@ -107,19 +122,28 @@ Done:
 - [x] Flattened into this mono-repo (`tacheraSasi/safaridrop`); old fork deleted
 
 Next (in order):
-- [ ] Confirm full drop-off street address in Dar es Salaam
-- [ ] Create Places/Zones for Dar, Dodoma, Moshi, Arusha (+ drop-off point)
-- [ ] Create custom "Parcel Delivery" Order Config with the 8-status flow (Section 2E)
-- [ ] Supply TZS price table → configure Service Rates per route × weight × parcel type
-- [ ] End-to-end test: staff booking → tracking number → status movements →
-      public tracking lookup → record payment (paid/unpaid) → dispatch grouping
+- [x] Create Places for Dar (drop-off + city), Dodoma, Moshi, Arusha (`setup-parcel-flow.php`)
+- [x] Corridor ServiceAreas + placeholder ServiceRates (Dar–Dodoma, Dar–Moshi,
+      Dar–Moshi–Arusha) — Dar→Moshi currently matches two corridor rates and the
+      quote endpoint returns both options; cheapest-selection picks Moshi
+- [x] Custom "Parcel Delivery" Order Config with the industry-standard flow (Section 2E)
+- [x] End-to-end test passed (`scripts/safaridrop/test-booking-flow.php`):
+      booking created with tracking number, walked booked→…→delivered with tracking
+      events syncing each step; HTTP preliminary quote returned TZS 8,000
+      (5 kg Dar→Dodoma: 2,000 base + 5 × 1,200); public tracking lookup branded
+- [ ] Confirm full drop-off street address in Dar es Salaam (seeded as given)
+- [ ] Supply real TZS price table → replace placeholder rates in Admin
+      (also decide parcel-type multipliers)
+- [ ] Console click-through of the new flow (approve/reject buttons, dispatch
+      grouping into a manifest, record a payment → paid/unpaid views)
 - [ ] Build branded public React booking + tracking website (anonymous customers)
 - [ ] Upload logo/icon in Admin → Branding; set real MAIL_FROM_ADDRESS with domain/SMTP
+- [ ] Build a custom API image from `docker/Dockerfile` so backend patches
+      (tracking stage mapping) and eventual backend stripping take effect
 - [ ] Phase 2 candidates: international routes, pickups/same-day flow, SMS/WhatsApp/
-      email notifications, richer Ledger reports, custom API image without stripped
-      extensions' backends, driver/Navigator app if drivers are introduced
+      email notifications, richer Ledger reports, driver/Navigator app if drivers are introduced
 
-Blockers needing business input: **price table (TZS)**, **full drop-off address**,
+Blockers needing business input: **real price table (TZS)**, **full drop-off address**,
 **logo files**, **mail domain/SMTP**.
 
 ## 6. Provenance (for future upstream syncs)

@@ -155,7 +155,11 @@ class TrackingView
     public function stage(Order $order, ?TrackingUpdate $update): string
     {
         $status = strtolower((string) $order->status);
-        if ($status === 'canceled') {
+        // SafariDrop: also recognise the custom Parcel Delivery lifecycle codes
+        // (delivered/cancelled/in_transit/arrived/out_for_delivery) alongside the
+        // legacy transport codes, so the coarse customer stage stays truthful
+        // for orders on custom order configs.
+        if (in_array($status, ['canceled', 'cancelled'], true)) {
             return 'canceled';
         }
 
@@ -164,15 +168,15 @@ class TrackingView
         }
 
         $own = $update ? $update->ownStops()->filter(fn (TrackingStop $stop) => $stop->type !== 'pickup') : collect();
-        if ($status === 'completed' || ($own->isNotEmpty() && $own->every(fn (TrackingStop $stop) => $stop->completed))) {
+        if ($status === 'completed' || $status === 'delivered' || ($own->isNotEmpty() && $own->every(fn (TrackingStop $stop) => $stop->completed))) {
             return 'delivered';
         }
 
-        if ($update?->isEnRoute() || $order->started) {
+        if (in_array($status, ['in_transit', 'arrived', 'out_for_delivery'], true) || $update?->isEnRoute() || $order->started) {
             return 'in_transit';
         }
 
-        if ($order->dispatched) {
+        if ($status === 'dispatched' || $order->dispatched) {
             return 'dispatched';
         }
 
